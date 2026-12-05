@@ -36,8 +36,8 @@ Il progetto prevede localizzazione italiana, spagnola e inglese. Le ROM commerci
 
 ### Base di gioco diretta
 
-Le patch con metadati \`container_path\` e \`title_id\` accettano anche il gioco
-\`.cci\` / \`.3ds\` già non cifrato. Future Patch legge il solo archivio richiesto
+Le patch con metadati `container_path` e `title_id` accettano anche il gioco
+`.cci` / `.3ds` già non cifrato. Future Patch legge il solo archivio richiesto
 dalla RomFS, ne verifica il SHA-256 e crea il file mod di destinazione.
 Il risultato è un archivio RomFS da installare nella cartella mod di Azahar,
 non una nuova ROM. Il file di gioco originale rimane intatto.
