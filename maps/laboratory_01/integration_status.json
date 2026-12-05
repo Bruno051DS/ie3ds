@@ -20,5 +20,11 @@
     "initial story scene routing",
     "Canon playable actor reference",
     "replacement map environment and events"
-  ]
+  ],
+  "mod_loader_detected": true,
+  "modded_game_boot_to_title": true,
+  "lab_scene_emulated": false,
+  "patch_bytes": 154285,
+  "patcher_version": "0.2",
+  "patcher_windows_ci": "https://github.com/Bruno051DS/ie3ds/actions/runs/47545913018"
 }
