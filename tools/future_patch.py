@@ -136,16 +136,38 @@ def apply(base, patch, output):
     return output
 
 
+def apply_source(base, patch, output):
+    """Accept a matching archive or read it from a supported game container."""
+    with Path(base).open('rb') as f:
+        f.seek(0x100)
+        magic = f.read(4)
+    if magic not in (b'NCSD', b'NCCH'):
+        return apply(base, patch, output)
+    with zipfile.ZipFile(patch) as z:
+        if z.getinfo('manifest.json').file_size > 16384:
+            raise ValueError('Invalid patch manifest.')
+        manifest = json.loads(z.read('manifest.json'))
+    container_path = manifest.get('container_path')
+    title = manifest.get('title_id')
+    if not isinstance(container_path, str) or not isinstance(title, str) or len(title) != 16:
+        raise ValueError('This patch requires the exact base archive, not a game container.')
+    from romfs_source import extract_root_file
+    with tempfile.TemporaryDirectory() as temp:
+        extracted = Path(temp)/'base-archive'
+        extract_root_file(base, container_path, extracted, title)
+        return apply(extracted, patch, output)
+
+
 def gui():
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
     import threading
     root = tk.Tk()
     root.title("Future Patch • 3DS")
-    root.geometry("580x270")
+    root.geometry("690x320")
     root.resizable(True, False)
     paths = [tk.StringVar() for _ in range(3)]
-    labels = ("Gioco originale / Base", "Patch (.futurepatch)", "Nuovo file / Output")
+    labels = ("Gioco o archivio originale", "Patch (.futurepatch)", "Nuovo file mod / Output")
     panel = ttk.Frame(root, padding=18)
     panel.pack(fill="both", expand=True)
     panel.columnconfigure(1, weight=1)
@@ -155,7 +177,8 @@ def gui():
     def browse(i):
         if i == 2:
             base = Path(paths[0].get())
-            p = filedialog.asksaveasfilename(initialfile=f"{base.stem}-future{base.suffix}")
+            filename = 'ie_b.fa' if base.suffix.lower() in ('.3ds', '.cci', '.cxi') else f"{base.stem}-future{base.suffix}"
+            p = filedialog.asksaveasfilename(initialfile=filename)
         else:
             p = filedialog.askopenfilename()
         if p:
@@ -174,7 +197,7 @@ def gui():
         if err:
             messagebox.showerror("Future Patch", err)
         else:
-            messagebox.showinfo("Future Patch", "Patch applicata e SHA-256 verificato.")
+            messagebox.showinfo("Future Patch", "Patch applicata e SHA-256 verificato.\nPer la patch laboratorio: copia ie_b.fa nella cartella mod di Azahar,\n0004000000136C00/romfs/.")
 
     def start():
         values = [p.get().strip() for p in paths]
@@ -185,7 +208,7 @@ def gui():
         status.set("Verifica e applicazione in corso…")
         def worker():
             try:
-                apply(*values)
+                apply_source(*values)
             except Exception as e:
                 error = str(e)
                 root.after(0, lambda: finish(error))
@@ -215,10 +238,10 @@ def main():
         if args.command == "create":
             print(create(args.base, args.modified, args.patch))
         elif args.command == "apply":
-            print(apply(args.base, args.patch, args.output))
+            print(apply_source(args.base, args.patch, args.output))
         else:
             gui()
-    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
+    except (OSError, ValueError, KeyError, struct.error, zipfile.BadZipFile) as e:
         p.exit(1, f"Error: {e}\n")
 
 

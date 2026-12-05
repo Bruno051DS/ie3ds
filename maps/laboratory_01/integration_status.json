@@ -1,0 +1,24 @@
+{
+  "model": "original_future_lab_01",
+  "original_ie3_map_copied": false,
+  "native_geometry": "laboratorio_01_go_static.xc",
+  "native_axes": "X right, Y up, Z forward; Blender conversion (x,z,-y)",
+  "native_scale": 50.0,
+  "native_scale_status": "provisional_not_player_verified",
+  "visible_meshes": 25,
+  "collision_meshes": 14,
+  "native_triangles": 5414,
+  "target_archive": "ie_b.fa",
+  "test_slot": "data/map/mr01i01/mr01i01.xc",
+  "patch": "laboratorio-slot-test.futurepatch",
+  "patch_status": "reconstruction_verified; gameplay_scene_not_verified",
+  "base_container_crc32": "f0db781e",
+  "baseline_emulator": "Azahar 2127.1: original game launched and title menu reached",
+  "unresolved": [
+    "native animation conversion",
+    "map material appearance and collision behavior in-game",
+    "initial story scene routing",
+    "Canon playable actor reference",
+    "replacement map environment and events"
+  ]
+}
