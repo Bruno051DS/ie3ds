@@ -404,5 +404,14 @@
       ],
       "height": 1.34
     }
-  ]
+  ],
+  "native_experiment": {
+    "archive": "laboratorio_01_experimental.pck",
+    "format": "XPCK",
+    "geometry_records": 39,
+    "triangle_count_including_collisions": 5416,
+    "validation": "archive and every mesh record parsed using Studio Eleven 1.2.0",
+    "animation_status": "static frame 1 only; ten animated clips retained in original GLB",
+    "game_tested": false
+  }
 }
