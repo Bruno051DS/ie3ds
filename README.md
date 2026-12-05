@@ -29,10 +29,9 @@ Il formato Future Patch v1 comprime dati nuovi e riferimenti ai blocchi invariat
 
 ## Stato
 
-Il patcher è stato testato con dati sintetici: ricostruzione esatta, protezione contro la sovrascrittura e rifiuto di una base errata. Non esiste ancora una patch verificata su Wildfire o Azahar, né una mappa iniziale integrata.
+La [demo Laboratorio 01](maps/laboratory_01/README.md) è integrata e provata su Azahar 2127.1: nuova partita con Canon, movimento libero, collisioni, minimappa e ciclo UV dei display. Le catture reali sono in `maps/laboratory_01/gameplay/`.
 
-Il progetto prevede localizzazione italiana, spagnola e inglese. Le ROM commerciali e gli asset proprietari non fanno parte del repository.
-
+Il progetto prevede localizzazione italiana, spagnola e inglese; la demo mantiene ancora il HUD della base. Le ROM commerciali e i modelli proprietari estratti non fanno parte del repository.
 
 ### Base di gioco diretta
 
@@ -43,5 +42,4 @@ Il risultato è un archivio RomFS da installare nella cartella mod di Azahar,
 non una nuova ROM. Il file di gioco originale rimane intatto.
 
 Sono stati verificati lettura del contenitore, rigetto di titolo/revisione errati
-e ricostruzione del file di prova. Il laboratorio rimane una prova tecnica di
-inserimento della geometria; il prologo e Canon non sono ancora configurati.
+e ricostruzione del file di prova. La patch laboratorio 0.3 configura il prologo tecnico e Canon; il salvataggio deve partire da una nuova partita di prova.

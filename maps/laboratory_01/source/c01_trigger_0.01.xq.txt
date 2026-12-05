@@ -1,0 +1,12 @@
+// Future laboratory control handoff. Original script; no story scenes.
+RunCmd_Phase1()
+{
+    $temp1 = prog_common.WaitCreateLeaderChara();
+    $temp1 = prog_common.SetPosLeaderChara(-2.5f, 0.5f, 35.4f, 180f);
+    $temp1 = sub13135(0);
+    $temp1 = prog_common.StartBlackFadeIn(-1, 0f, 1);
+}
+
+RunCmd_Phase2()
+{
+}

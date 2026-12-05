@@ -1,6 +1,6 @@
 {
   "id": "future_lab_01",
-  "status": "concept_asset_not_integrated",
+  "status": "source_asset_for_playable_demo_0_3",
   "units": "meters",
   "axes": "Blender XY floor, Z up; GLB standard Y-up",
   "playable_outline": [
@@ -69,7 +69,7 @@
       0.08
     ]
   },
-  "start_actor": "existing_engine_actor_reference_unresolved",
+  "start_actor": "para_cp1765",
   "animation_fps": 12,
   "duration_frames": 72,
   "mesh_triangles": 5258,
@@ -79,7 +79,7 @@
     "es": "Laboratorio temporal",
     "en": "Temporal laboratory"
   },
-  "collision_note": "Independent triangulated floor and wall/obstacle collider mesh prepared; native game conversion and in-engine testing still required.",
+  "collision_note": "Native geometry tested with Canon in Azahar; see VALIDATION.md.",
   "collision_mesh": "laboratorio_01_collision.glb",
   "obstacles": [
     {
@@ -413,5 +413,6 @@
     "validation": "archive and every mesh record parsed using Studio Eleven 1.2.0",
     "animation_status": "static frame 1 only; ten animated clips retained in original GLB",
     "game_tested": false
-  }
+  },
+  "native_integration_status": "integration_status.json"
 }

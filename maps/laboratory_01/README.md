@@ -1,80 +1,51 @@
-# Future / Laboratorio temporale 01
+# Future / Laboratorio 01 — demo 0.3
 
-**Prototipo originale in 3D**, non ancora integrato in Wildfire.
+Demo tecnica integrata in **Inazuma Eleven GO Chrono Stones: Fiamma/Wildfire (Europa)** e visitata su Azahar 2127.1. Avviando una nuova partita, dopo il nome del salvataggio, Canon entra nel laboratorio e si può muovere liberamente.
 
-Contiene:
-- ambiente low-poly con geometria e materiali originali;
-- modello GLB con 25 mesh, 10 clip di animazione e 6 marker orientativi per spawn/eventi;
-- geometria collisione separata con pavimento, contorno e ostacoli;
-- sorgente Blender e generatore procedurale; nessun file di gioco commerciale;
-- manifest con denominazione italiana, spagnola e inglese.
+La stanza usa geometria e texture originali create per Future, esportate nel formato del motore GO. Canon usa il modello e le animazioni già presenti nella copia locale del gioco. Il repository non contiene la ROM o modelli commerciali estratti. Questa stanza non è una ricostruzione fedele del laboratorio di IE3.
 
-## Sorgenti
-- `laboratorio_01.blend`: scena editabile, illuminazione e camera di anteprima.
-- `laboratorio_01.glb`: geometria, materiali e animazioni, senza camera di presentazione.
-- `laboratorio_01_collision.glb`: superfici di collisione sperimentali.
-- `laboratorio_01.json`: ingombro, coordinate, marker e metadati.
+## Provare la demo
 
-## Rigenerazione
+1. Aprire Future Patch 0.2 per Windows, oppure `python tools/future_patch.py gui` con Python 3.9+ e Tkinter.
+2. Scegliere il proprio gioco europeo Wildfire `.cci` / `.3ds` già non cifrato, oppure l'archivio originale `ie_b.fa`.
+3. Scegliere **`laboratorio-playable-v03.futurepatch`** e un nuovo output chiamato **`ie_b.fa`**.
+4. In Azahar aprire la cartella mod del gioco e collocare l'output in `romfs/ie_b.fa`. Il percorso completo nella cartella dati è `load/mods/0004000000136C00/romfs/ie_b.fa`.
+5. Avviare una **nuova partita** in un profilo di prova. I salvataggi già avanzati non sono verificati con questo prologo.
 
-Con Blender 4.3:
+La patch pesa circa 254 KiB. Il programma produce localmente un archivio di circa 296 MiB: non si scarica una nuova ROM. Base e risultato sono verificati con SHA-256; l'originale non viene sovrascritto. La patch richiede la revisione indicata nel manifest e rifiuta una base diversa.
 
-    blender -b -P build_lab.py -- ./out
-    blender -b -P build_collisions.py -- ./out
+## Contenuto e limiti
 
-## Integrazione
+- 25 mesh visive e 14 mesh invisibili di collisione, 5.414 triangoli.
+- Canon selezionato con il riferimento di gioco `para_cp1765`.
+- Scala confrontata con il personaggio; assi nativi `(x,z,-y)`, fattore 10.
+- Camera del motore GO, minimappa originale, nessun NPC della mappa sostituita.
+- Sette tracce UV native per il ciclo luminoso dei display. Non usano un video prerenderizzato o un ciclo bloccante del prologo.
+- Movimento e collisioni provati contro console, analizzatore e bordo inferiore.
 
-Il formato GLB non è un formato nativo di Chrono Stones. È stata effettuata una prima esportazione statica in XPCK; restano da verificare la compatibilità con il gioco, l’associazione alla mappa iniziale, l’ID del personaggio giocabile, i trigger e le collisioni. Nessuna compatibilità con Azahar è ancora attestata.
+È una demo della stanza: titolo, obiettivo e nome della zona nel HUD sono ancora quelli del gioco base. La storia Future e il cambio lingua in gioco non sono implementati qui. Le animazioni di anelli e cristallo del GLB non sono ancora trasferite nella versione nativa. Il materiale a tinta piatta e la resa della stanza restano da rifinire; non è una sostituzione completa con arredamento GO estratto.
 
-Il layout e gli oggetti del laboratorio sono stati progettati da zero per Future. Nessun asset della ROM è incluso.
+Le catture in **`gameplay/`** provengono da Azahar. I vecchi file in `preview/` sono render Blender e mostrano un'illuminazione e animazioni diverse.
 
-## Esportazione Level-5 sperimentale (statica)
+## Riprodurre la build
 
-`laboratorio_01_experimental.pck` contiene 39 record PRM (geometria visiva e collider), texture originali a tinta piatta e libreria RES, in un contenitore XPCK. È stato riletto con successo usando l'esportatore/parser Studio Eleven 1.2.0: 5.416 triangoli complessivi. Non include le animazioni native (presenti nel GLB come clip originali), script di mappa, né alcun dato estratto dal gioco.
+Con Blender 4.3 e il tag 1.2.0 MIT di [Studio Eleven](https://github.com/Tiniifan/studio_collection/tree/1.2.0), estratto come pacchetto `studio_legacy` in una cartella di lavoro:
 
-Conversione sperimentale con Studio Eleven 1.2.0 (MIT), di Tiniifan e collaboratori:
-[repository dell'addon](https://github.com/Tiniifan/studio_collection/tree/1.2.0).
-Il codice dell'addon non è incluso in questo repository. Per eseguire `export_level5.py` e `validate_level5.py`, estrarre il tag 1.2.0 come pacchetto Python `studio_legacy` in una cartella di lavoro e indicare la cartella padre:
+```sh
+blender -b laboratorio_01.blend -P export_level5.py -- . /percorso/cartella-addon
+blender -b -P validate_level5.py -- laboratorio_01_go_static.xc /percorso/cartella-addon
+```
 
-    blender -b laboratorio_01.blend -P export_level5.py -- . /percorso/addon
-    blender -b -P validate_level5.py -- laboratorio_01_experimental.pck /percorso/addon
+Il nome `go_static.xc` è mantenuto per compatibilità con i vecchi strumenti: ora include il ciclo UV dei display. Gli altri movimenti del modello restano statici.
 
-L'archivio PCK è **solo una prova di formato** fino a un test riuscito in Chrono Stones/Azahar. È necessario associare la mappa a dati e riferimenti effettivi del motore originale senza distribuire ROM o asset commerciali.
+I due script originali in `source/` sono compilati in XQ32 con [XtractQuery 6.0.3](https://github.com/onepiecefreak3/XtractQuery), usando le funzioni del gioco locale come riferimenti. I binari compilati originali di Future sono inclusi. `build_boot_assets.py` rigenera NPC vuoti e minimappa, con Pillow e Studio Eleven.
 
-## Anteprima
+Dalla radice del repository, con il proprio archivio originale locale:
 
-Le due immagini e il video in `preview/` sono render Blender del prototipo, non screenshot dell'emulatore.
+```sh
+python maps/laboratory_01/stage_lab.py ie_b.fa ie_b-future.fa
+python maps/laboratory_01/build_playable_patch.py ie_b.fa ie_b-future.fa demo.futurepatch
+python tools/future_patch.py apply gioco.cci demo.futurepatch ie_b-verificato.fa
+```
 
-
-## Test di inserimento nell’archivio GO
-
-È disponibile un secondo export, `laboratorio_01_go_static.xc`, con assi Y-up,
-scala provvisoria 50 e nomi collider `mr01i01_col.yukaN` / `mr01i01_col.kabeN`.
-La patch `laboratorio-slot-test.futurepatch` inserisce questa geometria nello slot
-`data/map/mr01i01/mr01i01.xc` dell’archivio originale `ie_b.fa` europeo.
-
-È una prova tecnica statica: l’ambiente, gli eventi e gli script di quella mappa
-mantengono ancora i dati della base. La patch non imposta il laboratorio come
-prima scena, non seleziona Canon e non converte le dieci animazioni originali del
-prototipo. La visita allo slot modificato richiede un test in Azahar.
-
-La ricostruzione dell’archivio e il suo SHA-256 sono verificati; tutti i byte
-esterni allo slot sostituito restano identici alla base. La patch contiene solo
-la geometria originale di Future e istruzioni di copia dalla base locale.
-
-Con Future Patch aggiornato si può selezionare direttamente il contenitore
-`.cci` / `.3ds` già non cifrato. Il risultato è il file mod `ie_b.fa`.
-Per il test, metterlo nella cartella mod di Azahar:
-
-    load/mods/0004000000136C00/romfs/ie_b.fa
-
-Il percorso iniziale dipende dalla cartella dati configurata in Azahar. La ROM
-resta intatta. Fare la prova con un salvataggio separato.
-
-Per rigenerare la patch, con l’archivio locale della revisione prevista:
-
-    python build_slot_patch.py ie_b.fa laboratorio_01_go_static.xc laboratorio-slot-test.futurepatch
-
-`integration_status.json` riporta esattamente i controlli riusciti e ciò che
-resta da verificare. L’avvio della ROM base su Azahar non dimostra ancora il
-funzionamento della nuova mappa.
+`build_slot_patch.py` e `laboratorio-slot-test.futurepatch` restano esperimenti precedenti di sola geometria. Non avviano questa demo. Per i risultati precisi vedere [VALIDATION.md](VALIDATION.md).

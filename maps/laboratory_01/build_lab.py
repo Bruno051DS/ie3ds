@@ -296,10 +296,10 @@ bpy.ops.export_scene.gltf(filepath=str(out/"laboratorio_01.glb"),export_format="
 for o in merged+animated:o.data.calc_loop_triangles()
 triangles=sum(len(o.data.loop_triangles) for o in merged+animated)
 vertices=sum(len(o.data.vertices) for o in merged+animated)
-info={"id":"future_lab_01","status":"concept_asset_not_integrated","units":"meters","axes":"Blender XY floor, Z up; GLB standard Y-up","playable_outline":outline,
-      "markers":markers,"start_actor":"existing_engine_actor_reference_unresolved","animation_fps":12,"duration_frames":72,"mesh_triangles":triangles,"mesh_vertices":vertices,
+info={"id":"future_lab_01","status":"source_asset_for_playable_demo_0_3","units":"meters","axes":"Blender XY floor, Z up; GLB standard Y-up","playable_outline":outline,
+      "markers":markers,"start_actor":"para_cp1765","animation_fps":12,"duration_frames":72,"mesh_triangles":triangles,"mesh_vertices":vertices,
       "localization":{"it":"Laboratorio temporale","es":"Laboratorio temporal","en":"Temporal laboratory"},
-      "collision_note":"Gameplay collision still needs conversion to engine-native format; room footprint and trigger markers are included."}
+      "collision_note":"Native collision export and tests are documented in VALIDATION.md."}
 (out/"laboratorio_01.json").write_text(json.dumps(info,indent=2,ensure_ascii=False),encoding="utf-8")
 
 # Presentation render: original environment model, no game screenshot.

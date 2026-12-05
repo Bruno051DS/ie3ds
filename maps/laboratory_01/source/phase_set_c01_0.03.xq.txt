@@ -1,0 +1,14 @@
+// Future laboratory test boot. Story content is intentionally left to the author.
+PhCmd_1_10()
+{
+    $temp1 = prog_common.AddParty("para_cp1765", 0, 0, 8, 8, 0);
+    $temp1 = prog_common.CreateLeaderChara("uni_u0001");
+    $temp1 = sub13137(0, 1, 1, 1);
+    $temp1 = sub13609("mr01i01", -2.5f, 0.5f, 35.4f, 180f, 0, 1);
+    $temp1 = prog_common.PartyRecoveryGPTP();
+}
+
+PhCmd_1_20()
+{
+    $temp1 = prog_common.SetPosLeaderChara(-2.5f, 0.5f, 35.4f, 180f);
+}
