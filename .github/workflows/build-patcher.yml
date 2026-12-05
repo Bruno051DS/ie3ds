@@ -1,0 +1,44 @@
+name: Build Future Patch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/future_patch.py'
+      - '.github/workflows/build-patcher.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify patcher
+        shell: python
+        run: |
+          import os, sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from future_patch import create, apply
+          with tempfile.TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              base, mod, patch, out = [root / f for f in ('base.bin', 'mod.bin', 'update.futurepatch', 'out.bin')]
+              data = os.urandom(1024*1024)
+              base.write_bytes(data)
+              mod.write_bytes(data[:80000] + b'Future' + data[80006:])
+              create(base, mod, patch)
+              apply(base, patch, out)
+              assert out.read_bytes() == mod.read_bytes()
+              assert base.read_bytes() == data
+      - name: Install packager
+        run: python -m pip install pyinstaller==6.12.0
+      - name: Build Windows GUI executable
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name FuturePatch tools/future_patch.py
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: FuturePatch-windows-x64
+          path: dist/FuturePatch.exe
+          if-no-files-found: error
